@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(git fetch origin --prune 2>&1 | Out-Null; git branch -vv; git status -sb | Select-Object -First 1; \"uncommitted files: \" + \\(git status -s | Measure-Object\\).Count; git log --oneline -3; git log --oneline origin/main -1; Select-String -Path README.md -Pattern 'prototype/' | Measure-Object | Select-Object -ExpandProperty Count)",
+      "PowerShell(git status -s; \"--- 0b94ac6\"; git show --stat --format='%an %ad%n%s' 0b94ac6 | Select-Object -Last 8; \"--- 827cbf4\"; git show --stat --format='%an %ad%n%s' 827cbf4 | Select-Object -Last 8; \"--- large or data files in git:\"; git ls-files | Where-Object { $_ -match '^data/|\\\\.nc$|tracks-|waypoints' } | Select-Object -First 5; git ls-files -s | Measure-Object | Select-Object -ExpandProperty Count)"
+    ]
+  }
+}
