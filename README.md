@@ -16,7 +16,7 @@ Big Data course project by Amala Rashmi Kumar, Karine Chen, Siddhi Mhatre and Si
 - [Running the study](#running-the-study)
 - [Dashboard and report](#dashboard-and-report)
 - [Streaming demo](#streaming-demo)
-- [Tests](#tests)
+- [Testing and reliability](#testing-and-reliability)
 - [Repository layout](#repository-layout)
 - [Results](#results)
 - [Known limitations](#known-limitations)
