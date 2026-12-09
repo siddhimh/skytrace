@@ -229,7 +229,7 @@ python -m skytrace.streaming.feeds replay --inbox data/interim/stream/demo/inbox
 
 To rebuild flight segments and summaries from a stream's output, run `python jobs/finalize_stream.py`.
 
-# Testing and reliability
+## Testing and reliability
 
 SkyTrace is tested on the data we have: ADSB.lol flights and ERA5 weather for one region (36–46°N, 90–80°W) and one week (January 15–21, 2024). No live feed is needed for any of the results below. "Testing" here covers three different things, and it helps to keep them apart:
 
@@ -239,7 +239,7 @@ SkyTrace is tested on the data we have: ADSB.lol flights and ERA5 weather for on
 | 2. Reliability tests | Does the pipeline give the same, complete answer when it is rerun, restarted or fed data in pieces? | **Done** on the archived week. |
 | 3. Scientific validation | Do the predicted contrails match contrails seen by satellite? | **Not possible with our dates.** A stated limitation, not a missing test. |
 
-## 1. Software tests (pytest)
+### Software tests (pytest)
 
 Run from the repository root:
 
@@ -265,7 +265,7 @@ Result: **47 passed, 1 skipped** in about 30 seconds. The skipped module is the 
 
 Spark tests skip themselves when Java is missing. Weather, screening and pilot tests skip without the `science` install option.
 
-## 2. Reliability tests
+### Reliability tests
 
 These run on the real archived week, not on toy data.
 
@@ -286,13 +286,13 @@ These run on the real archived week, not on toy data.
 
 **Reproducible inputs.** `python -m skytrace.validation.manifest` writes the size and SHA-256 hash of every raw input file (205 files) to `input_manifest.csv`. A rerun can prove it used exactly the same data.
 
-## 3. Scientific validation: what we can and cannot claim
+### Scientific validation: what we can and cannot claim
 
 The satellite contrail labels (OpenContrails) cover April 2019 to April 2020. Our flight data (ADSB.lol) starts in February 2023, so the two never overlap. That means the contrail flags and warming numbers are **model estimates** from established physics (the Schmidt–Appleman criterion and the CoCiP model), not checked against observed contrails.
 
 The live mode (OpenSky API plus NOAA GFS forecasts) is coded but untested, because it needs an OpenSky API token. It is a possible extension, not part of the study.
 
-## Known gaps
+### Known gaps
 
 - Everything has run on one machine (Apple M4, `local[N]`). No cluster run yet.
 - Running the stream replay a second time processes nothing, because the checkpoint already marks every file as done. Delete `data/interim/stream/replay/checkpoint/` and `matched/` before rerunning.
